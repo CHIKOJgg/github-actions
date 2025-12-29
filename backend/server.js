@@ -1,0 +1,61 @@
+const path = require('path');
+require('dotenv').config({
+  path: path.resolve(__dirname, '.env'), // <-- теперь сервер точно найдёт .env
+});
+
+const mongoose = require('mongoose');
+mongoose
+  .connect(process.env.MONGODB_URI)
+  .then(() => console.log('MongoDB connected'))
+  .catch((err) => console.error('MongoDB error:', err));
+
+console.log('DOTENV loaded, NODE_ENV=', process.env.NODE_ENV);
+console.log(
+  'CRYPTO_PAY_API_TOKEN present?',
+  !!process.env.CRYPTO_PAY_API_TOKEN
+);
+
+const express = require('express');
+const cors = require('cors');
+const bodyParser = require('body-parser');
+
+const { PORT } = require('./config/constants');
+
+const app = express();
+
+// Middleware
+app.use(cors());
+app.use(bodyParser.json({ limit: '1mb' }));
+
+// Routes
+app.use('/api', require('./routes/referrals'));
+app.use('/api', require('./routes/scan'));
+app.use('/api', require('./routes/ai')); // Включает и AI и рекомендации
+app.use('/api', require('./routes/alerts')); // Общие оповещения
+app.use('/api', require('./routes/arbitrage')); // Арбитражные оповещения
+app.use('/api', require('./routes/payments'));
+
+//база данных
+app.use('/api', require('./routes/referrals'));
+app.use('/api', require('./routes/history'));
+
+// Health check
+app.get('/api/health', (req, res) => res.json({ ok: true }));
+
+// Serve frontend
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, '../frontend/index.html'));
+});
+
+app.use(express.static(path.join(__dirname, '../frontend')));
+
+// Start server
+app.listen(PORT, () => {
+  console.log(`Funding Finder MiniApp listening at http://localhost:${PORT}`);
+  console.log('Backend modules loaded:');
+  console.log('- Scan service ✓');
+  console.log('- AI service ✓');
+  console.log('- Alert service ✓');
+  console.log('- Arbitrage service ✓');
+  console.log('- Payment service ✓');
+});

@@ -1,0 +1,206 @@
+﻿**********************
+Начало записи сценария Windows PowerShell
+Время начала: 20251119140346
+Имя пользователя: DESKTOP-7VO9CTD\Honor
+Запуск от имени пользователя: DESKTOP-7VO9CTD\Honor
+Имя конфигурации: 
+Компьютер: DESKTOP-7VO9CTD (Microsoft Windows NT 10.0.26200.0)
+Ведущее приложение: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\Users\Honor\AppData\Local\Programs\Microsoft VS Code\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+ИД процесса: 27588
+PSVersion: 5.1.26100.7019
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.7019
+BuildVersion: 10.0.26100.7019
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Транскрибирование запущено, выходной файл terminal_log.txt
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cHonor\x5cDesktop\x5cCode\x5cfunding-finder-miniapp\x5cfunding-finder-miniapp\x5cbackendPS C:\Users\Honor\Desktop\Code\funding-finder-miniapp\funding-finder-miniapp\backend> ]633;B
+PS>node server.js
+
+PS>TerminatingError(): "Конвейерная обработка была остановлена."
+>> TerminatingError(): "Конвейерная обработка была остановлена."
+]633;D;1]633;A]633;P;Cwd=C:\x5cUsers\x5cHonor\x5cDesktop\x5cCode\x5cfunding-finder-miniapp\x5cfunding-finder-miniapp\x5cbackendPS C:\Users\Honor\Desktop\Code\funding-finder-miniapp\funding-finder-miniapp\backend> ]633;B
+PS>node server.js
+
+PS>TerminatingError(): "Конвейерная обработка была остановлена."
+>> TerminatingError(): "Конвейерная обработка была остановлена."
+]633;D;1]633;A]633;P;Cwd=C:\x5cUsers\x5cHonor\x5cDesktop\x5cCode\x5cfunding-finder-miniapp\x5cfunding-finder-miniapp\x5cbackendPS C:\Users\Honor\Desktop\Code\funding-finder-miniapp\funding-finder-miniapp\backend> ]633;B
+PS>node server.js
+
+PS>TerminatingError(): "Конвейерная обработка была остановлена."
+>> TerminatingError(): "Конвейерная обработка была остановлена."
+]633;D;1]633;A]633;P;Cwd=C:\x5cUsers\x5cHonor\x5cDesktop\x5cCode\x5cfunding-finder-miniapp\x5cfunding-finder-miniapp\x5cbackendPS C:\Users\Honor\Desktop\Code\funding-finder-miniapp\funding-finder-miniapp\backend> ]633;B
+PS>node server.js
+
+PS>TerminatingError(): "Конвейерная обработка была остановлена."
+>> TerminatingError(): "Конвейерная обработка была остановлена."
+]633;D;1]633;A]633;P;Cwd=C:\x5cUsers\x5cHonor\x5cDesktop\x5cCode\x5cfunding-finder-miniapp\x5cfunding-finder-miniapp\x5cbackendPS C:\Users\Honor\Desktop\Code\funding-finder-miniapp\funding-finder-miniapp\backend> ]633;B
+PS>node server.js
+Total results from all exchanges: 598
+Processing 598 total records from all exch
+anges
+After cleaning: 598 valid records
+Dynamic min funding: 0.000015, Median: 0.0
+0005
+Hourly opportunities: 517
+Two-hour opportunities: 0
+Fallback opportunities: 0
+PS>TerminatingError(): "Конвейерная обработка была остановлена."
+>> TerminatingError(): "Конвейерная обработка была остановлена."
+]633;D;1]633;A]633;P;Cwd=C:\x5cUsers\x5cHonor\x5cDesktop\x5cCode\x5cfunding-finder-miniapp\x5cfunding-finder-miniapp\x5cbackendPS C:\Users\Honor\Desktop\Code\funding-finder-miniapp\funding-finder-miniapp\backend> ]633;B
+PS>node server.js
+Using fallback results - showing all opportunities with significant funding
+Hourly opportunities: 0
+Two-hour opportunities: 0
+Fallback opportunities: 0
+PS>TerminatingError(): "Конвейерная обработка была остановлена."
+>> TerminatingError(): "Конвейерная обработка была остановлена."
+]633;D;1]633;A]633;P;Cwd=C:\x5cUsers\x5cHonor\x5cDesktop\x5cCode\x5cfunding-finder-miniapp\x5cfunding-finder-miniapp\x5cbackendPS C:\Users\Honor\Desktop\Code\funding-finder-miniapp\funding-finder-miniapp\backend> ]633;B
+PS>node server.js
+
+PS>TerminatingError(): "Конвейерная обработка была остановлена."
+>> TerminatingError(): "Конвейерная обработка была остановлена."
+]633;D;1]633;A]633;P;Cwd=C:\x5cUsers\x5cHonor\x5cDesktop\x5cCode\x5cfunding-finder-miniapp\x5cfunding-finder-miniapp\x5cbackendPS C:\Users\Honor\Desktop\Code\funding-finder-miniapp\funding-finder-miniapp\backend> ]633;B
+PS>node server.js
+
+PS>TerminatingError(): "Конвейерная обработка была остановлена."
+>> TerminatingError(): "Конвейерная обработка была остановлена."
+]633;D;1]633;A]633;P;Cwd=C:\x5cUsers\x5cHonor\x5cDesktop\x5cCode\x5cfunding-finder-miniapp\x5cfunding-finder-miniapp\x5cbackendPS C:\Users\Honor\Desktop\Code\funding-finder-miniapp\funding-finder-miniapp\backend> ]633;B
+PS>node server.js
+
+PS>TerminatingError(): "Конвейерная обработка была остановлена."
+>> TerminatingError(): "Конвейерная обработка была остановлена."
+]633;D;1]633;A]633;P;Cwd=C:\x5cUsers\x5cHonor\x5cDesktop\x5cCode\x5cfunding-finder-miniapp\x5cfunding-finder-miniapp\x5cbackendPS C:\Users\Honor\Desktop\Code\funding-finder-miniapp\funding-finder-miniapp\backend> ]633;B
+PS>node server.js
+
+PS>TerminatingError(): "Конвейерная обработка была остановлена."
+>> TerminatingError(): "Конвейерная обработка была остановлена."
+]633;D;1]633;A]633;P;Cwd=C:\x5cUsers\x5cHonor\x5cDesktop\x5cCode\x5cfunding-finder-miniapp\x5cfunding-finder-miniapp\x5cbackendPS C:\Users\Honor\Desktop\Code\funding-finder-miniapp\funding-finder-miniapp\backend> ]633;B
+PS>node server.js
+
+PS>TerminatingError(): "Конвейерная обработка была остановлена."
+>> TerminatingError(): "Конвейерная обработка была остановлена."
+]633;D;1]633;A]633;P;Cwd=C:\x5cUsers\x5cHonor\x5cDesktop\x5cCode\x5cfunding-finder-miniapp\x5cfunding-finder-miniapp\x5cbackendPS C:\Users\Honor\Desktop\Code\funding-finder-miniapp\funding-finder-miniapp\backend> ]633;B
+PS>node server.js
+
+PS>TerminatingError(): "Конвейерная обработка была остановлена."
+>> TerminatingError(): "Конвейерная обработка была остановлена."
+]633;D;1]633;A]633;P;Cwd=C:\x5cUsers\x5cHonor\x5cDesktop\x5cCode\x5cfunding-finder-miniapp\x5cfunding-finder-miniapp\x5cbackendPS C:\Users\Honor\Desktop\Code\funding-finder-miniapp\funding-finder-miniapp\backend> ]633;B
+PS>node server.js
+BYBIT: 356 results
+
+Total results from all exchanges: 356
+Processing 356 total records from all exchanges
+After cleaning: 356 valid records
+Dynamic min funding: 0.0015, Median: 0.005
+Hourly opportunities: 303
+Two-hour opportunities: 0
+Fallback opportunities: 0
+PS>TerminatingError(): "Конвейерная обработка была остановлена."
+>> TerminatingError(): "Конвейерная обработка была остановлена."
+]633;D;1]633;A]633;P;Cwd=C:\x5cUsers\x5cHonor\x5cDesktop\x5cCode\x5cfunding-finder-miniapp\x5cfunding-finder-miniapp\x5cbackendPS C:\Users\Honor\Desktop\Code\funding-finder-miniapp\funding-finder-miniapp\backend> ]633;B
+PS>node server.js
+
+PS>TerminatingError(): "Конвейерная обработка была остановлена."
+>> TerminatingError(): "Конвейерная обработка была остановлена."
+]633;D;1]633;A]633;P;Cwd=C:\x5cUsers\x5cHonor\x5cDesktop\x5cCode\x5cfunding-finder-miniapp\x5cfunding-finder-miniapp\x5cbackendPS C:\Users\Honor\Desktop\Code\funding-finder-miniapp\funding-finder-miniapp\backend> ]633;B
+PS>node server.js
+Bybit scan completed: 348 valid contracts
+BYBIT: 348 results
+
+Total results from all exchanges: 1537
+PS>TerminatingError(): "Конвейерная обработка была остановлена."
+>> TerminatingError(): "Конвейерная обработка была остановлена."
+]633;D;1]633;A]633;P;Cwd=C:\x5cUsers\x5cHonor\x5cDesktop\x5cCode\x5cfunding-finder-miniapp\x5cfunding-finder-miniapp\x5cbackendPS C:\Users\Honor\Desktop\Code\funding-finder-miniapp\funding-finder-miniapp\backend> ]633;B
+PS>node server.js
+Dynamic min funding: 0.000015, Median: 0.00005
+Hourly opportunities: 1925
+Two-hour opportunities: 0
+Fallback opportunities: 0
+PS>TerminatingError(): "Конвейерная обработка была остановлена."
+>> TerminatingError(): "Конвейерная обработка была остановлена."
+]633;D;1]633;A]633;P;Cwd=C:\x5cUsers\x5cHonor\x5cDesktop\x5cCode\x5cfunding-finder-miniapp\x5cfunding-finder-miniapp\x5cbackendPS C:\Users\Honor\Desktop\Code\funding-finder-miniapp\funding-finder-miniapp\backend> ]633;B
+PS>node --v
+
+]633;D;1]633;A]633;P;Cwd=C:\x5cUsers\x5cHonor\x5cDesktop\x5cCode\x5cfunding-finder-miniapp\x5cfunding-finder-miniapp\x5cbackendPS C:\Users\Honor\Desktop\Code\funding-finder-miniapp\funding-finder-miniapp\backend> ]633;B
+PS>node -v
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cHonor\x5cDesktop\x5cCode\x5cfunding-finder-miniapp\x5cfunding-finder-miniapp\x5cbackendPS C:\Users\Honor\Desktop\Code\funding-finder-miniapp\funding-finder-miniapp\backend> ]633;B
+PS>npm install mongoose
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cHonor\x5cDesktop\x5cCode\x5cfunding-finder-miniapp\x5cfunding-finder-miniapp\x5cbackendPS C:\Users\Honor\Desktop\Code\funding-finder-miniapp\funding-finder-miniapp\backend> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cHonor\x5cDesktop\x5cCode\x5cfunding-finder-miniapp\x5cfunding-finder-miniapp\x5cbackendPS C:\Users\Honor\Desktop\Code\funding-finder-miniapp\funding-finder-miniapp\backend> ]633;B
+PS>node server.js
+
+]633;D;1]633;A]633;P;Cwd=C:\x5cUsers\x5cHonor\x5cDesktop\x5cCode\x5cfunding-finder-miniapp\x5cfunding-finder-miniapp\x5cbackendPS C:\Users\Honor\Desktop\Code\funding-finder-miniapp\funding-finder-miniapp\backend> ]633;B
+PS>node server.js
+
+PS>TerminatingError(): "Конвейерная обработка была остановлена."
+>> TerminatingError(): "Конвейерная обработка была остановлена."
+]633;D;1]633;A]633;P;Cwd=C:\x5cUsers\x5cHonor\x5cDesktop\x5cCode\x5cfunding-finder-miniapp\x5cfunding-finder-miniapp\x5cbackendPS C:\Users\Honor\Desktop\Code\funding-finder-miniapp\funding-finder-miniapp\backend> ]633;B
+PS>node server.js
+
+PS>TerminatingError(): "Конвейерная обработка была остановлена."
+>> TerminatingError(): "Конвейерная обработка была остановлена."
+]633;D;1]633;A]633;P;Cwd=C:\x5cUsers\x5cHonor\x5cDesktop\x5cCode\x5cfunding-finder-miniapp\x5cfunding-finder-miniapp\x5cbackendPS C:\Users\Honor\Desktop\Code\funding-finder-miniapp\funding-finder-miniapp\backend> ]633;B
+PS>node server.js
+    at async executeScram (C:\Users\Honor\node_modules\mongodb\lib\cmap\auth\scram.js:79:22)
+    at async ScramSHA256.auth (C:\Users\Honor\node_modules\mongodb\lib\cmap\auth\scram.js:39:16)
+    at async performInitialHandshake (C:\Users\Honor\node_modules\mongodb\lib\cmap\connect.js:104:13)
+    at async connect (C:\Users\Honor\node_modules\mongodb\lib\cmap\connect.js:24:9) {
+  errorLabelSet: Set(2) { 'HandshakeError', 'ResetPool' },
+  errorResponse: {
+    ok: 0,
+    errmsg: 'bad auth : Authentication failed.',
+    code: 8000,
+    codeName: 'AtlasError'
+  },
+  ok: 0,
+  code: 8000,
+  codeName: 'AtlasError',
+  connectionGeneration: 0
+}
+PS>TerminatingError(): "Конвейерная обработка была остановлена."
+>> TerminatingError(): "Конвейерная обработка была остановлена."
+]633;D;1]633;A]633;P;Cwd=C:\x5cUsers\x5cHonor\x5cDesktop\x5cCode\x5cfunding-finder-miniapp\x5cfunding-finder-miniapp\x5cbackendPS C:\Users\Honor\Desktop\Code\funding-finder-miniapp\funding-finder-miniapp\backend> ]633;B
+PS>node server.js
+
+PS>TerminatingError(): "Конвейерная обработка была остановлена."
+>> TerminatingError(): "Конвейерная обработка была остановлена."
+]633;D;1]633;A]633;P;Cwd=C:\x5cUsers\x5cHonor\x5cDesktop\x5cCode\x5cfunding-finder-miniapp\x5cfunding-finder-miniapp\x5cbackendPS C:\Users\Honor\Desktop\Code\funding-finder-miniapp\funding-finder-miniapp\backend> ]633;B
+PS>node server.js
+
+PS>TerminatingError(): "Конвейерная обработка была остановлена."
+>> TerminatingError(): "Конвейерная обработка была остановлена."
+]633;D;1]633;A]633;P;Cwd=C:\x5cUsers\x5cHonor\x5cDesktop\x5cCode\x5cfunding-finder-miniapp\x5cfunding-finder-miniapp\x5cbackendPS C:\Users\Honor\Desktop\Code\funding-finder-miniapp\funding-finder-miniapp\backend> ]633;B
+PS>node server.js
+0GUSDT DEBUG: raw="0.0000125" | parsed raw=0.00001250 | %= 0.0000 | turnover=52215535.3498
+Invalid funding format in fundingRate for ETHBTCUSDT: "0" — skipping
+NILUSDT DEBUG: raw="0.00005" | parsed raw=0.00005000 | %= 0.0001 | turnover=5607819.5572
+OGUSDT DEBUG: raw="0.0001" | parsed raw=0.00010000 | %= 0.0001 | turnover=843090.4962
+SOLUSDT DEBUG: raw="0.00008203" | parsed raw=0.00008203 | %= 0.0001 | turnover=1279899769.3320
+SPELLUSDT DEBUG: raw="-0.00124592" | parsed raw=-0.00124592 | %= -0.0012 | turnover=5394178.3790
+TRUSTUSDT DEBUG: raw="-0.00292521" | parsed raw=-0.00292521 | %= -0.0029 | turnover=534133805.1073
+Invalid funding format in fundingRate for USDCUSDT: "0" — skipping
+WAVESUSDT DEBUG: raw="-0.00236412" | parsed raw=-0.00236412 | %= -0.0024 | turnover=5460252.8465
+Bybit inverse: 27 tickers
+Bybit scan completed: 341 valid contracts
+BYBIT: 341 results
+
+Total results from all exchanges: 1530
+PS>TerminatingError(): "Конвейерная обработка была остановлена."
+>> TerminatingError(): "Конвейерная обработка была остановлена."
+]633;D;1]633;A]633;P;Cwd=C:\x5cUsers\x5cHonor\x5cDesktop\x5cCode\x5cfunding-finder-miniapp\x5cfunding-finder-miniapp\x5cbackendPS C:\Users\Honor\Desktop\Code\funding-finder-miniapp\funding-finder-miniapp\backend> ]633;B
+PS>node server.js
+
+PS>TerminatingError(): "Конвейерная обработка была остановлена."
+>> TerminatingError(): "Конвейерная обработка была остановлена."
+]633;D;1]633;A]633;P;Cwd=C:\x5cUsers\x5cHonor\x5cDesktop\x5cCode\x5cfunding-finder-miniapp\x5cfunding-finder-miniapp\x5cbackendPS C:\Users\Honor\Desktop\Code\funding-finder-miniapp\funding-finder-miniapp\backend> ]633;B
+PS>node server.js
+
+PS>TerminatingError(): "Конвейерная обработка была остановлена."
+>> TerminatingError(): "Конвейерная обработка была остановлена."
+]633;D;1]633;A]633;P;Cwd=C:\x5cUsers\x5cHonor\x5cDesktop\x5cCode\x5cfunding-finder-miniapp\x5cfunding-finder-miniapp\x5cbackendPS C:\Users\Honor\Desktop\Code\funding-finder-miniapp\funding-finder-miniapp\backend> ]633;B

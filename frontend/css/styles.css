@@ -1,0 +1,912 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+  background: #f5f5f5;
+  color: #333;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.page {
+  display: none;
+  padding: 16px;
+  padding-bottom: 70px;
+  min-height: 100vh;
+}
+
+.page.active {
+  display: block;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+  font-size: 20px;
+  margin-bottom: 16px;
+}
+
+h2 {
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+h3 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.exchange-selector {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.exchange-btn {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.exchange-btn.active {
+  background: #3390ec;
+  color: white;
+  border-color: #3390ec;
+}
+
+.btn {
+  background: #3390ec;
+  color: white;
+  border: none;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  width: 100%;
+  margin-bottom: 8px;
+  transition: background-color 0.2s;
+}
+
+.btn:hover {
+  background: #297cd8;
+}
+
+.btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: #6c757d;
+}
+
+.btn-success {
+  background: #28a745;
+}
+
+.btn-danger {
+  background: #dc3545;
+}
+
+.result-item {
+  border-bottom: 1px solid #eee;
+  padding: 12px 0;
+}
+
+.result-item:last-child {
+  border-bottom: none;
+}
+
+.funding-positive {
+  color: #28a745;
+  font-weight: bold;
+}
+
+.funding-negative {
+  color: #dc3545;
+  font-weight: bold;
+}
+
+.tabbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  display: flex;
+  border-top: 1px solid #ddd;
+  padding: 8px 0;
+  z-index: 1000;
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 8px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #666;
+  transition: color 0.2s;
+}
+
+.tab.active {
+  color: #3390ec;
+}
+
+.tab-icon {
+  font-size: 20px;
+}
+
+.plan-card {
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.plan-card.featured {
+  border-color: #3390ec;
+  background: #f0f8ff;
+}
+
+.plan-badge {
+  position: absolute;
+  top: -10px;
+  right: 16px;
+  background: #3390ec;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+}
+
+.plan-price {
+  font-size: 24px;
+  font-weight: bold;
+  margin: 8px 0;
+}
+
+.plan-features {
+  list-style: none;
+  margin: 12px 0;
+}
+
+.plan-features li {
+  padding: 4px 0;
+  display: flex;
+  align-items: center;
+}
+
+.plan-features li:before {
+  content: '✓';
+  color: #28a745;
+  margin-right: 8px;
+  font-weight: bold;
+}
+
+.status {
+  padding: 12px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+pre {
+  white-space: pre-wrap;
+  background: #f8f9fa;
+  padding: 12px;
+  border-radius: 8px;
+  overflow: auto;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.capital-input,
+.form-input,
+.form-select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 16px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.alert-item {
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+  background: white;
+}
+
+.alert-item.active {
+  border-left: 4px solid #28a745;
+}
+
+.alert-item.inactive {
+  border-left: 4px solid #6c757d;
+  opacity: 0.7;
+}
+
+.alert-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.alert-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.arbitrage-opportunity {
+  background: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.opportunity-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.profit-badge {
+  background: #28a745;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.risk-badge {
+  background: #ffc107;
+  color: #212529;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.loading {
+  text-align: center;
+  padding: 20px;
+  color: #666;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-muted {
+  color: #6c757d;
+}
+
+.mb-2 {
+  margin-bottom: 8px;
+}
+
+.mb-3 {
+  margin-bottom: 16px;
+}
+
+.mt-2 {
+  margin-top: 8px;
+}
+
+.mt-3 {
+  margin-top: 16px;
+}
+/* Модальные окна */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1001;
+  padding: 16px;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* Улучшения для мобильных устройств */
+@media (max-width: 768px) {
+  .page {
+    padding: 12px;
+    padding-bottom: 70px;
+  }
+
+  .card {
+    padding: 12px;
+  }
+
+  .exchange-selector {
+    gap: 6px;
+  }
+
+  .exchange-btn {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  .btn {
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+}
+
+/* Анимации */
+.fade-in {
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.slide-up {
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Улучшения для списков */
+.alert-list {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.opportunity-list {
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+/* Индикаторы статуса */
+.status-indicator {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+.status-active {
+  background: #28a745;
+}
+
+.status-inactive {
+  background: #6c757d;
+}
+
+.status-pending {
+  background: #ffc107;
+}
+/* Стили для метрик прибыльности */
+.profit-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.metric {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 16px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.metric-value {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.metric-label {
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+/* Стили для высокодоходных возможностей */
+.high-yield {
+  border: 2px solid #28a745;
+  background: #f8fff9;
+}
+
+.medium-yield {
+  border: 2px solid #ffc107;
+  background: #fffef0;
+}
+
+/* Кнопка быстрого действия */
+.quick-action {
+  background: linear-gradient(135deg, #11998e, #38ef7d);
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.quick-action:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+/* Стили для арбитражных возможностей с прибылью */
+.arbitrage-opportunity {
+  background: white;
+  border: 1px solid #e9ecef;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  transition: all 0.3s ease;
+}
+
+.arbitrage-opportunity:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.arbitrage-opportunity.low-risk {
+  border-left: 4px solid #28a745;
+}
+
+.arbitrage-opportunity.medium-risk {
+  border-left: 4px solid #ffc107;
+}
+
+.arbitrage-opportunity.high-risk {
+  border-left: 4px solid #dc3545;
+}
+
+.opportunity-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.profit-metrics-small {
+  display: flex;
+  gap: 8px;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.profit-badge {
+  background: #28a745;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.apy-badge {
+  background: #007bff;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.risk-badge {
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.risk-high {
+  background: #dc3545;
+  color: white;
+}
+
+.risk-medium {
+  background: #ffc107;
+  color: #212529;
+}
+
+.risk-low {
+  background: #28a745;
+  color: white;
+}
+
+.exchange-comparison {
+  margin-bottom: 12px;
+}
+
+.exchange-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+  border-bottom: 1px solid #f8f9fa;
+}
+
+.exchange-name {
+  font-weight: 500;
+  min-width: 100px;
+}
+
+.funding-rate.positive {
+  color: #28a745;
+  font-weight: bold;
+}
+
+.funding-rate.negative {
+  color: #dc3545;
+  font-weight: bold;
+}
+
+.volume {
+  color: #6c757d;
+  font-size: 12px;
+}
+
+.profit-details {
+  background: #f8f9fa;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.profit-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+}
+
+.profit-value {
+  font-weight: bold;
+  color: #28a745;
+}
+
+.costs {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed #dee2e6;
+  color: #6c757d;
+}
+
+.strategy-section {
+  margin-bottom: 12px;
+  padding: 8px;
+  background: #e7f3ff;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.risk-warnings {
+  margin-bottom: 12px;
+}
+
+.risk-warning {
+  background: #fff3cd;
+  border: 1px solid #ffeaa7;
+  padding: 6px 8px;
+  margin: 4px 0;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.opportunity-actions {
+  text-align: center;
+}
+
+/* Стили для калькулятора прибыли */
+.profit-card {
+  background: white;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  padding: 16px;
+  margin-top: 12px;
+}
+
+.profit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.profit-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px;
+  background: #f8f9fa;
+  border-radius: 6px;
+}
+
+.profit-label {
+  font-size: 14px;
+  color: #6c757d;
+}
+
+.roi-section {
+  border-top: 1px solid #e9ecef;
+  padding-top: 12px;
+}
+
+.roi-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 16px;
+}
+
+.calculator-header {
+  text-align: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e9ecef;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .opportunity-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .profit-metrics-small {
+    flex-direction: row;
+    margin-top: 8px;
+  }
+
+  .profit-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .exchange-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}
+.exchange-selector {
+  margin: 20px 0;
+}
+
+.exchange-checkbox {
+  display: inline-block;
+  margin-right: 15px;
+  cursor: pointer;
+}
+
+.capital-input {
+  margin: 15px 0;
+}
+
+.capital-input input {
+  margin-left: 10px;
+  padding: 5px;
+}
+
+.exchange-badge {
+  color: white;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.funding-table {
+  overflow-x: auto;
+  margin: 15px 0;
+}
+
+.funding-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.funding-table th,
+.funding-table td {
+  padding: 8px 12px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+.funding-rate.positive {
+  color: #0ecb81;
+  font-weight: bold;
+}
+
+.funding-rate.negative {
+  color: #f6465d;
+  font-weight: bold;
+}
+
+.action-buttons {
+  margin: 20px 0;
+}
+
+.action-buttons button {
+  margin-right: 10px;
+  padding: 10px 20px;
+}
+
+.main-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-link.active {
+  font-weight: bold;
+  color: #007bff;
+}
+
+.withdraw-form {
+  max-width: 400px;
+}
+
+.input-group {
+  margin-bottom: 15px;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+
+.input-group input,
+.input-group select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.withdraw-info {
+  font-size: 12px;
+  color: #666;
+  margin-top: 10px;
+}
+
+.withdraw-btn {
+  width: 100%;
+  background: #28a745;
+  color: white;
+}
+
+.withdraw-btn:hover {
+  background: #218838;
+}
+
+.payment-item,
+.withdrawal-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.payment-info,
+.withdrawal-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.payment-amount,
+.withdrawal-address {
+  font-size: 12px;
+  color: #666;
+}
+
+.payment-date,
+.withdrawal-date {
+  font-size: 12px;
+  color: #999;
+}
+
+.payment-status,
+.withdrawal-status {
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.payment-status.completed,
+.withdrawal-status.completed {
+  background: #d4edda;
+  color: #155724;
+}
+
+.payment-status.pending,
+.withdrawal-status.pending {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.payment-status.failed,
+.withdrawal-status.failed {
+  background: #f8d7da;
+  color: #721c24;
+}
