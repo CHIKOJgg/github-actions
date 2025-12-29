@@ -6,3 +6,7 @@ jobs:
     steps:
         - name: Print to console
           run: echo Hello GH actoins
+        - name: print some lines
+          run: 
+            echo fl
+            echo sl
