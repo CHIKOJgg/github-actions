@@ -1,7 +1,10 @@
 const path = require('path');
 require('dotenv').config({
-  path: path.resolve(__dirname, '.env'), // <-- теперь сервер точно найдёт .env
+  path: path.resolve(__dirname, '.env'),
 });
+
+const { validateEnv } = require('./config/env');
+validateEnv();
 
 const mongoose = require('mongoose');
 mongoose
@@ -9,16 +12,11 @@ mongoose
   .then(() => console.log('MongoDB connected'))
   .catch((err) => console.error('MongoDB error:', err));
 
-console.log('DOTENV loaded, NODE_ENV=', process.env.NODE_ENV);
-console.log(
-  'CRYPTO_PAY_API_TOKEN present?',
-  !!process.env.CRYPTO_PAY_API_TOKEN
-);
-
 const express = require('express');
 const cors = require('cors');
 const bodyParser = require('body-parser');
 const helmet = require('helmet');
+const rateLimit = require('express-rate-limit');
 
 const { PORT } = require('./config/constants');
 const { authMiddleware } = require('./middleware/auth');
@@ -39,10 +37,28 @@ app.use(cors({
   credentials: true,
 }));
 
-// Trust proxy for rate limiting behind nginx
 app.set('trust proxy', 1);
-
 app.use(bodyParser.json({ limit: '1mb' }));
+
+// Rate limiting
+const apiLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: 60,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { ok: false, error: 'Too many requests, please try again later' },
+});
+
+const scanLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: 10,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { ok: false, error: 'Scan rate limit exceeded. Please wait before scanning again.' },
+});
+
+app.use('/api', apiLimiter);
+app.use('/api/scan', scanLimiter);
 
 // Request logging
 app.use((req, res, next) => {
@@ -78,8 +94,7 @@ app.get('/', (req, res) => {
 
 app.use(express.static(path.join(__dirname, '../frontend')));
 
-// Start server
-app.listen(PORT, () => {
+const server = app.listen(PORT, () => {
   console.log(`Funding Finder MiniApp listening at http://localhost:${PORT}`);
   console.log('Backend modules loaded:');
   console.log('- Scan service ✓');
@@ -87,4 +102,35 @@ app.listen(PORT, () => {
   console.log('- Alert service ✓');
   console.log('- Arbitrage service ✓');
   console.log('- Payment service ✓');
+});
+
+// Graceful shutdown
+function gracefulShutdown(signal) {
+  console.log(`\n${signal} received. Shutting down gracefully...`);
+  server.close(async () => {
+    console.log('HTTP server closed.');
+    try {
+      await mongoose.connection.close();
+      console.log('MongoDB connection closed.');
+    } catch (e) {
+      console.error('MongoDB close error:', e);
+    }
+    process.exit(0);
+  });
+
+  setTimeout(() => {
+    console.error('Forced shutdown after timeout');
+    process.exit(1);
+  }, 10000);
+}
+
+process.on('SIGTERM', () => gracefulShutdown('SIGTERM'));
+process.on('SIGINT', () => gracefulShutdown('SIGINT'));
+
+process.on('uncaughtException', (err) => {
+  console.error('Uncaught exception:', err);
+});
+
+process.on('unhandledRejection', (reason, promise) => {
+  console.error('Unhandled rejection at:', promise, 'reason:', reason);
 });
