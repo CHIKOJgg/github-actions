@@ -32,7 +32,7 @@ router.post('/payment', (req, res) => {
   return res.json({ ok: true, order });
 });
 
-router.post('/crypto-pay', (req, res) => {
+router.post('/crypto-pay', async (req, res) => {
   try {
     const rawBody = JSON.stringify(req.body);
     const signature = req.headers['crypto-pay-api-signature'];
@@ -43,16 +43,14 @@ router.post('/crypto-pay', (req, res) => {
     }
 
     console.log('Crypto Pay webhook received:', req.body);
-    const result = handleCryptoPayWebhook(req.body);
+    const result = await handleCryptoPayWebhook(req.body);
 
-    if (result.success) {
-      res.json({ ok: true, message: 'Webhook processed successfully', orderId: result.orderId });
-    } else {
-      res.status(400).json({ ok: false, error: result.error });
-    }
+    // Always return 200 to Crypto Pay (they'll retry on non-200)
+    res.json({ ok: true, message: 'Webhook processed', orderId: result.orderId });
   } catch (e) {
     console.error('Crypto Pay webhook error:', e);
-    res.status(500).json({ ok: false, error: e.message || String(e) });
+    // Return 200 to prevent Crypto Pay from retrying on our internal errors
+    res.json({ ok: false, error: e.message || String(e) });
   }
 });
 

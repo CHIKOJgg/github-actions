@@ -199,29 +199,46 @@ async function getInvoice(orderId) {
 }
 
 async function updateOrderFromWebhook(invoiceId, status = 'paid') {
+  if (!invoiceId) return null;
+
   const order = await Order.findOne({ invoiceId });
   if (!order) return null;
 
+  // Idempotency: already processed
+  if (order.status === 'paid' && status === 'paid') {
+    return order;
+  }
+
   order.status = status;
-  order.updatedAt = new Date();
   await order.save();
 
   if (status === 'paid') {
+    // Idempotent subscription update: check if already upgraded
     const user = await getUser(order.userId);
-    user.subscription = order.planId; // basic / pro / promax
-    await user.save();
+    const userLevel = { free: 0, basic: 1, pro: 2, promax: 3 }[user.subscription] ?? 0;
+    const orderLevel = { basic: 1, pro: 2, promax: 3 }[order.planId] ?? 0;
 
-    // Сохраняем в историю платежей
+    if (orderLevel > userLevel) {
+      user.subscription = order.planId;
+      await user.save();
+    }
+
+    // Idempotent payment history: skip duplicate
     let history = await PaymentHistory.findOne({ userId: order.userId });
-    if (!history)
+    if (!history) {
       history = new PaymentHistory({ userId: order.userId, payments: [] });
-    history.payments.push({
-      orderId: order.id,
-      plan: PLANS[order.planId].name,
-      amount: order.amount,
-      currency: order.currency,
-    });
-    await history.save();
+    }
+
+    const alreadyRecorded = history.payments.some(p => p.orderId === order.id);
+    if (!alreadyRecorded) {
+      history.payments.push({
+        orderId: order.id,
+        plan: PLANS[order.planId]?.name || order.planId,
+        amount: order.amount,
+        currency: order.currency,
+      });
+      await history.save();
+    }
   }
 
   return order;
@@ -236,11 +253,20 @@ function verifyCryptoPaySignature(rawBody, signature) {
 
 async function handleCryptoPayWebhook(update) {
   if (update.update_type === 'invoice_paid') {
-    const { invoice_id } = update.payload;
-    await updateOrderFromWebhook(invoice_id, 'paid');
-    return { success: true };
+    const invoiceId = update.payload?.invoice_id;
+    if (!invoiceId) {
+      // Try alternate location
+      const altInvoiceId = update.payload?.invoiceId || update.invoice_id;
+      if (altInvoiceId) {
+        await updateOrderFromWebhook(altInvoiceId, 'paid');
+        return { success: true, orderId: altInvoiceId };
+      }
+      return { success: false, error: 'No invoice_id in payload' };
+    }
+    await updateOrderFromWebhook(invoiceId, 'paid');
+    return { success: true, orderId: invoiceId };
   }
-  return { success: false };
+  return { success: false, error: 'Unknown update type' };
 }
 
 // Выплаты (вывод средств)
