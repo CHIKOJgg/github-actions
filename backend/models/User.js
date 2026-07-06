@@ -11,6 +11,7 @@ const userSchema = new mongoose.Schema(
     referralCode: {
       type: String,
       default: () => crypto.randomBytes(8).toString('hex'),
+      unique: true,
     },
     referredBy: { type: String, default: null },
     referrals: [{ type: String }],

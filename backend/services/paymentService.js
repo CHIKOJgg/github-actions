@@ -1,86 +1,10 @@
-// backend/services/paymentService.js
-const mongoose = require('mongoose');
 const crypto = require('crypto');
 const axios = require('axios');
-
-// ==================== Mongoose Models (всё в одном файле для удобства) ====================
-
-const userSchema = new mongoose.Schema(
-  {
-    id: { type: String, required: true, unique: true },
-    subscription: { type: String, default: 'free' },
-    trialUsed: { type: Boolean, default: false },
-    trialScans: { type: Number, default: 1 },
-    referralCode: {
-      type: String,
-      default: () => crypto.randomBytes(8).toString('hex'),
-      unique: true,
-    },
-    referredBy: { type: String, default: null },
-    referrals: [{ type: String }],
-    balance: { type: Number, default: 0 },
-  },
-  { timestamps: true }
-);
-
-const User = mongoose.model('User', userSchema);
-
-const orderSchema = new mongoose.Schema({
-  id: { type: String, required: true, unique: true },
-  planId: { type: String, required: true },
-  userId: { type: String, required: true },
-  amount: { type: Number, required: true },
-  currency: { type: String, default: 'USDT' },
-  status: { type: String, default: 'pending' }, // pending, paid, failed
-  invoiceId: String,
-  transactionId: String,
-  createdAt: { type: Date, default: Date.now },
-  updatedAt: { type: Date, default: Date.now },
-});
-const Order = mongoose.model('Order', orderSchema);
-
-const invoiceSchema = new mongoose.Schema(
-  {
-    orderId: { type: String, required: true, unique: true },
-    invoiceId: String,
-    hash: String,
-    botInvoiceUrl: String,
-    miniAppInvoiceUrl: String,
-    webAppInvoiceUrl: String,
-    status: String,
-  },
-  { timestamps: true }
-);
-const Invoice = mongoose.model('Invoice', invoiceSchema);
-
-const withdrawalSchema = new mongoose.Schema(
-  {
-    id: { type: String, required: true, unique: true },
-    userId: { type: String, required: true },
-    amount: Number,
-    currency: String,
-    address: String,
-    network: String,
-    status: { type: String, default: 'pending' },
-    transactionId: String,
-  },
-  { timestamps: true }
-);
-const Withdrawal = mongoose.model('Withdrawal', withdrawalSchema);
-
-const paymentHistorySchema = new mongoose.Schema({
-  userId: { type: String, required: true, unique: true },
-  payments: [
-    {
-      orderId: String,
-      plan: String,
-      amount: Number,
-      currency: String,
-      date: { type: Date, default: Date.now },
-    },
-  ],
-});
-const PaymentHistory = mongoose.model('PaymentHistory', paymentHistorySchema);
+const User = require('../models/User');
+const Order = require('../models/Order');
+const Invoice = require('../models/Invoice');
+const Withdrawal = require('../models/Withdrawal');
+const PaymentHistory = require('../models/PaymentHistory');
 
 // ==================== Планы подписки ====================
 const PLANS = {
