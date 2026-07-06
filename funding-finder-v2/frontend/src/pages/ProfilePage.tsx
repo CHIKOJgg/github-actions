@@ -44,7 +44,11 @@ export function ProfilePage() {
       });
       if (paymentHistoryRes && (paymentHistoryRes as any).ok) setPaymentHistory((paymentHistoryRes as any).payments || []);
       if (withdrawalHistoryRes && (withdrawalHistoryRes as any).ok) setWithdrawalHistory((withdrawalHistoryRes as any).withdrawals || []);
-      if (profileRes && (profileRes as any).ok) setSubscription((profileRes as any).subscription || 'free');
+      if (profileRes && (profileRes as any).ok) {
+        const profile = (profileRes as any).user || profileRes;
+        setSubscription(profile.subscription || 'free');
+        if (profile.balance !== undefined) setBalance(profile.balance);
+      }
 
       // Only show error if ALL requests failed
       const allFailed = results.every((r) => r.status === 'rejected');

@@ -9,14 +9,32 @@ const api = axios.create({
 });
 
 let telegramInitData: string | null = null;
+let currentUserId: string | null = null;
 
 export function setTelegramInitData(data: string | null) {
   telegramInitData = data;
 }
 
+export function setCurrentUserId(id: string | null) {
+  currentUserId = id;
+}
+
 api.interceptors.request.use((config) => {
   if (telegramInitData) {
     config.headers['x-telegram-init-data'] = telegramInitData;
+  }
+  if (currentUserId) {
+    if (config.method === 'get' || config.method === 'delete') {
+      config.params = { ...config.params, userId: currentUserId };
+    } else if (config.data) {
+      try {
+        const body = typeof config.data === 'string' ? JSON.parse(config.data) : config.data;
+        if (!body.userId) {
+          body.userId = currentUserId;
+          config.data = JSON.stringify(body);
+        }
+      } catch { /* ignore parse errors */ }
+    }
   }
   return config;
 });

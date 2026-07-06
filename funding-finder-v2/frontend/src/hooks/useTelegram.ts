@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { setTelegramInitData } from '../api/client';
+import { setTelegramInitData, setCurrentUserId } from '../api/client';
 
 interface TelegramWebApp {
   initData?: string;
@@ -81,25 +81,19 @@ export function useTelegram() {
         setTelegramInitData(rawInitData);
         const telegramUser = webApp.initDataUnsafe?.user;
         if (telegramUser) {
-          setUser({
-            id: `tg_${telegramUser.id}`,
-            firstName: telegramUser.first_name,
-            username: telegramUser.username,
-          });
+          const id = `tg_${telegramUser.id}`;
+          setUser({ id, firstName: telegramUser.first_name, username: telegramUser.username });
+          setCurrentUserId(id);
         }
       } else {
-        // Persist dev/web user ID so it survives page reloads
         const storageKey = 'ff_user_id';
         let devId = localStorage.getItem(storageKey);
         if (!devId) {
           devId = 'dev_' + Date.now();
           localStorage.setItem(storageKey, devId);
         }
-        setUser({
-          id: devId,
-          firstName: 'Developer',
-          username: 'dev',
-        });
+        setUser({ id: devId, firstName: 'Developer', username: 'dev' });
+        setCurrentUserId(devId);
       }
     } else {
       const storageKey = 'ff_user_id';
@@ -108,11 +102,8 @@ export function useTelegram() {
         webId = 'web_' + Date.now();
         localStorage.setItem(storageKey, webId);
       }
-      setUser({
-        id: webId,
-        firstName: 'Web User',
-        username: 'web',
-      });
+      setUser({ id: webId, firstName: 'Web User', username: 'web' });
+      setCurrentUserId(webId);
     }
   }, []);
 
