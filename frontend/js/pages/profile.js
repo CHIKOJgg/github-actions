@@ -105,7 +105,7 @@ function initProfileFunctionality() {
     .getElementById('generate-ref-link')
     ?.addEventListener('click', async () => {
       try {
-        const r = await fetch(`/api/referral/link/${window.appState.user.id}`);
+        const r = await window.apiFetch('/api/referral/link?userId=' + window.appState.user.id);
         const d = await r.json();
         if (d.ok) {
           document.getElementById(
@@ -119,7 +119,7 @@ function initProfileFunctionality() {
 
   const loadStats = async () => {
     try {
-      const r = await fetch(`/api/referral/list/${window.appState.user.id}`);
+      const r = await window.apiFetch('/api/referral/list?userId=' + window.appState.user.id);
       const d = await r.json();
       if (d.ok && document.getElementById('ref-stats')) {
         document.getElementById('ref-stats').textContent = `Рефералов: ${
@@ -140,7 +140,7 @@ async function processPaymentWithCryptoPay(plan) {
   try {
     const userId = window.appState.user?.id || 'unknown';
 
-    const response = await fetch('/api/createOrder', {
+    const response = await window.apiFetch('/api/createOrder', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -148,7 +148,6 @@ async function processPaymentWithCryptoPay(plan) {
       body: JSON.stringify({
         planId: plan,
         currency: 'USDT',
-        userId: userId,
       }),
     });
 
@@ -245,7 +244,7 @@ function showPaymentModal(message) {
 // Функция для отслеживания статуса платежа
 async function checkPaymentStatus(orderId) {
   try {
-    const response = await fetch(`/api/orderStatus/${orderId}`);
+    const response = await window.apiFetch(`/api/orderStatus/${orderId}`);
     const data = await response.json();
 
     if (data.ok) {
@@ -295,13 +294,12 @@ async function processWithdrawal() {
   }
 
   try {
-    const response = await fetch('/api/withdraw', {
+    const response = await window.apiFetch('/api/withdraw', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        userId: window.appState.user.id,
         amount: parseFloat(amount),
         currency: 'USDT',
         address: address,
@@ -339,7 +337,7 @@ async function processWithdrawal() {
 
 async function loadPaymentHistory() {
   try {
-    const response = await fetch(
+    const response = await window.apiFetch(
       '/api/paymentHistory?userId=' + window.appState.user.id
     );
     const data = await response.json();
@@ -376,7 +374,7 @@ async function loadPaymentHistory() {
 
 async function loadWithdrawalHistory() {
   try {
-    const response = await fetch(
+    const response = await window.apiFetch(
       '/api/withdrawalHistory?userId=' + window.appState.user.id
     );
     const data = await response.json();

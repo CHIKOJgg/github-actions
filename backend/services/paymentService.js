@@ -148,12 +148,12 @@ async function getUser(userId) {
 async function generateReferralLink(userId) {
   const user = await getUser(userId);
   return `https://t.me/${getConfig().cryptoBotUsername}?start=ref_${
-    user.referral
+    user.referralCode
   }`;
 }
 
 async function handleReferral(newUserId, referralCode) {
-  const referrer = await User.findOne({ referral: referralCode });
+  const referrer = await User.findOne({ referralCode });
   if (!referrer) return false;
 
   const newUser = await getUser(newUserId);
@@ -361,6 +361,39 @@ async function getUserBalance(userId) {
   return user.balance || 0;
 }
 
+async function updateUserBalance(userId, delta) {
+  const user = await getUser(userId);
+  user.balance = (user.balance || 0) + delta;
+  await user.save();
+  return user.balance;
+}
+
+async function getInvoiceStatus(invoiceId) {
+  const { cryptoPayApiToken, network } = getConfig();
+  if (!cryptoPayApiToken) return null;
+
+  try {
+    const res = await axios.post(
+      `${getApiBaseUrl(network)}/api/getInvoices`,
+      { invoice_ids: [invoiceId] },
+      { headers: { 'Crypto-Pay-API-Token': cryptoPayApiToken }, timeout: 15000 }
+    );
+    if (res.data.ok && res.data.result?.items?.length) {
+      return res.data.result.items[0];
+    }
+    return null;
+  } catch (e) {
+    console.warn('getInvoiceStatus error:', e.message);
+    return null;
+  }
+}
+
+const WEBHOOK_SECRET = process.env.WEBHOOK_SECRET || 'changeme';
+
+function verifyWebhookToken(token) {
+  return token === WEBHOOK_SECRET;
+}
+
 // ==================== Экспорт ====================
 module.exports = {
   PLANS,
@@ -377,7 +410,9 @@ module.exports = {
   getWithdrawalHistory,
   getPaymentHistory,
   getUserBalance,
-  // тестовые функции (можно удалить в проде)
+  updateUserBalance,
+  getInvoiceStatus,
+  verifyWebhookToken,
   testCryptoPayToken: async () => {
     try {
       const { cryptoPayApiToken, network } = getConfig();
@@ -385,9 +420,7 @@ module.exports = {
       const res = await axios.post(
         `${getApiBaseUrl(network)}/api/getMe`,
         {},
-        {
-          headers: { 'Crypto-Pay-API-Token': cryptoPayApiToken },
-        }
+        { headers: { 'Crypto-Pay-API-Token': cryptoPayApiToken } }
       );
       return { ok: true, data: res.data };
     } catch (e) {

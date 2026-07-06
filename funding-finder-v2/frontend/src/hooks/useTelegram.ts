@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import { setTelegramInitData } from '../api/client';
 
 interface TelegramWebApp {
   initData?: string;
@@ -77,6 +78,7 @@ export function useTelegram() {
       const rawInitData = webApp.initData;
       if (rawInitData) {
         setInitData(rawInitData);
+        setTelegramInitData(rawInitData);
         const telegramUser = webApp.initDataUnsafe?.user;
         if (telegramUser) {
           setUser({

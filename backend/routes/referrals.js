@@ -1,17 +1,16 @@
-// routes/referrals.js
 const express = require('express');
 const {
   generateReferralLink,
   handleReferral,
   getUser,
 } = require('../services/paymentService');
+const { getUserId } = require('../middleware/auth');
 
 const router = express.Router();
 
-// Получить реферальную ссылку
-router.get('/referral/link/:userId', async (req, res) => {
+router.get('/referral/link', async (req, res) => {
   try {
-    const { userId } = req.params;
+    const userId = getUserId(req);
     const link = await generateReferralLink(userId);
     res.json({ ok: true, link });
   } catch (e) {
@@ -19,10 +18,9 @@ router.get('/referral/link/:userId', async (req, res) => {
   }
 });
 
-// Получить список рефералов и статистику
-router.get('/referral/list/:userId', async (req, res) => {
+router.get('/referral/list', async (req, res) => {
   try {
-    const { userId } = req.params;
+    const userId = getUserId(req);
     const user = await getUser(userId);
     res.json({
       ok: true,
@@ -34,11 +32,11 @@ router.get('/referral/list/:userId', async (req, res) => {
   }
 });
 
-// Обработка реферала
 router.post('/referral/apply', async (req, res) => {
   try {
-    const { newUserId, referralCode } = req.body;
-    const success = await handleReferral(newUserId, referralCode);
+    const userId = getUserId(req);
+    const { referralCode } = req.body;
+    const success = await handleReferral(userId, referralCode);
     res.json({
       ok: success,
       message: success ? 'Реферал применен' : 'Неверный код',

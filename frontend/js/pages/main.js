@@ -131,7 +131,7 @@ function initMainPageFunctionality() {
     recommendationsOutput.classList.add('hidden');
 
     try {
-      const response = await fetch('/api/scan', {
+      const response = await window.apiFetch('/api/scan', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -174,7 +174,7 @@ function initMainPageFunctionality() {
     try {
       const listText = createListText(window.appState.scanResults);
 
-      const response = await fetch('/api/ai', {
+      const response = await window.apiFetch('/api/ai', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -217,7 +217,7 @@ function initMainPageFunctionality() {
       ];
       const capital = parseFloat(capitalInput.value) || 1000;
 
-      const response = await fetch('/api/recommend', {
+      const response = await window.apiFetch('/api/recommend', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -333,7 +333,7 @@ function initMainPageFunctionality() {
     document.body.appendChild(modal);
 
     try {
-      const response = await fetch(`/api/history/${exchange}/${contract}`);
+      const response = await window.apiFetch(`/api/history/${exchange}/${contract}`);
       const data = await response.json();
       if (data.ok && data.history.length > 0) {
         const ctx = document.getElementById('funding-chart').getContext('2d');

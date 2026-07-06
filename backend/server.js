@@ -20,6 +20,7 @@ const cors = require('cors');
 const bodyParser = require('body-parser');
 
 const { PORT } = require('./config/constants');
+const { authMiddleware } = require('./middleware/auth');
 
 const app = express();
 
@@ -27,20 +28,21 @@ const app = express();
 app.use(cors());
 app.use(bodyParser.json({ limit: '1mb' }));
 
+// Webhooks и health check — без аутентификации
+app.use('/api/webhook', require('./routes/webhooks'));
+app.get('/api/health', (req, res) => res.json({ ok: true }));
+
+// Аутентификация для всех остальных /api роутов
+app.use('/api', authMiddleware);
+
 // Routes
 app.use('/api', require('./routes/referrals'));
 app.use('/api', require('./routes/scan'));
-app.use('/api', require('./routes/ai')); // Включает и AI и рекомендации
-app.use('/api', require('./routes/alerts')); // Общие оповещения
-app.use('/api', require('./routes/arbitrage')); // Арбитражные оповещения
+app.use('/api', require('./routes/ai'));
+app.use('/api', require('./routes/alerts'));
+app.use('/api', require('./routes/arbitrage'));
 app.use('/api', require('./routes/payments'));
-
-//база данных
-app.use('/api', require('./routes/referrals'));
 app.use('/api', require('./routes/history'));
-
-// Health check
-app.get('/api/health', (req, res) => res.json({ ok: true }));
 
 // Serve frontend
 app.get('/', (req, res) => {

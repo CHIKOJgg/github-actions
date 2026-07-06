@@ -5,25 +5,19 @@ const {
   deleteGeneralAlert,
   toggleGeneralAlert,
 } = require('../services/alertService');
+const { getUserId } = require('../middleware/auth');
 
 const router = express.Router();
 
-// Создать общее оповещение
 router.post('/alerts', (req, res) => {
   try {
-    const { userId, pair, exchange, condition, threshold, cooldown } = req.body;
+    const userId = getUserId(req);
+    const { pair, exchange, condition, threshold, cooldown } = req.body;
 
-    if (
-      !userId ||
-      !pair ||
-      !exchange ||
-      !condition ||
-      threshold === undefined
-    ) {
+    if (!userId || !pair || !exchange || !condition || threshold === undefined) {
       return res.status(400).json({
         ok: false,
-        error:
-          'Missing required fields: userId, pair, exchange, condition, threshold',
+        error: 'Missing required fields: pair, exchange, condition, threshold',
       });
     }
 
@@ -35,25 +29,16 @@ router.post('/alerts', (req, res) => {
       cooldown: cooldown ? parseInt(cooldown) * 60000 : 300000,
     });
 
-    console.log(
-      `Created general alert for user ${userId}: ${pair} on ${exchange}`
-    );
-
-    res.json({
-      ok: true,
-      alert,
-      message: 'Оповещение создано успешно',
-    });
+    res.json({ ok: true, alert, message: 'Оповещение создано успешно' });
   } catch (e) {
     console.error('create alert error', e);
     res.status(500).json({ ok: false, error: e.message || String(e) });
   }
 });
 
-// Получить мои общие оповещения
-router.get('/alerts/:userId', (req, res) => {
+router.get('/alerts', (req, res) => {
   try {
-    const { userId } = req.params;
+    const userId = getUserId(req);
     const alerts = getUserGeneralAlerts(userId);
 
     res.json({ ok: true, alerts });
@@ -62,10 +47,10 @@ router.get('/alerts/:userId', (req, res) => {
   }
 });
 
-// Удалить общее оповещение
-router.delete('/alerts/:userId/:alertId', (req, res) => {
+router.delete('/alerts/:alertId', (req, res) => {
   try {
-    const { userId, alertId } = req.params;
+    const userId = getUserId(req);
+    const { alertId } = req.params;
     const success = deleteGeneralAlert(userId, alertId);
 
     if (success) {
@@ -78,10 +63,10 @@ router.delete('/alerts/:userId/:alertId', (req, res) => {
   }
 });
 
-// Включить/выключить общее оповещение
-router.post('/alerts/:userId/:alertId/toggle', (req, res) => {
+router.post('/alerts/:alertId/toggle', (req, res) => {
   try {
-    const { userId, alertId } = req.params;
+    const userId = getUserId(req);
+    const { alertId } = req.params;
     const alert = toggleGeneralAlert(userId, alertId);
 
     if (alert) {

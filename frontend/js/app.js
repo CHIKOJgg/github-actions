@@ -15,6 +15,18 @@ window.appState = {
   generalAlerts: [],
 };
 
+// Хранилище init data для аутентификации
+window.__tgInitData = null;
+
+// Функция apiFetch — добавляет x-telegram-init-data ко всем запросам
+window.apiFetch = async (url, options = {}) => {
+  const headers = options.headers || {};
+  if (window.__tgInitData) {
+    headers['x-telegram-init-data'] = window.__tgInitData;
+  }
+  return fetch(url, { ...options, headers });
+};
+
 // Инициализация приложения
 document.addEventListener('DOMContentLoaded', async () => {
   console.log('Initializing Funding Finder MiniApp...');
@@ -24,6 +36,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     tg = window.Telegram.WebApp;
     tg.expand();
     tg.enableClosingConfirmation();
+
+    window.__tgInitData = tg.initData || null;
 
     const user = tg.initDataUnsafe?.user;
     if (user) {
@@ -44,7 +58,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) {
     const referralCode = tg.initDataUnsafe.start_param.replace('ref_', '');
     try {
-      const response = await fetch('/api/referral/apply', {
+      const response = await window.apiFetch('/api/referral/apply', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

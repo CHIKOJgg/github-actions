@@ -5,29 +5,23 @@ const {
   deleteArbitrageAlert,
   toggleArbitrageAlert,
   detectArbitrageOpportunities,
+  calculateRealProfit,
+  assessRisk,
 } = require('../services/arbitrageService');
 const { runScanFor } = require('../services/scanService');
+const { getUserId } = require('../middleware/auth');
 
 const router = express.Router();
 
-// Создать арбитражное оповещение
 router.post('/alerts/arbitrage', (req, res) => {
   try {
-    const {
-      userId,
-      pair,
-      exchangeA,
-      exchangeB,
-      condition,
-      threshold,
-      direction,
-      cooldown,
-    } = req.body;
+    const userId = getUserId(req);
+    const { pair, exchangeA, exchangeB, condition, threshold, direction, cooldown } = req.body;
 
     if (!userId || !pair || !exchangeA || !exchangeB) {
       return res.status(400).json({
         ok: false,
-        error: 'Missing required fields: userId, pair, exchangeA, exchangeB',
+        error: 'Missing required fields: pair, exchangeA, exchangeB',
       });
     }
 
@@ -41,25 +35,16 @@ router.post('/alerts/arbitrage', (req, res) => {
       cooldown: cooldown ? parseInt(cooldown) * 60000 : 300000,
     });
 
-    console.log(
-      `Created arbitrage alert for user ${userId}: ${pair} ${exchangeA} vs ${exchangeB}`
-    );
-
-    res.json({
-      ok: true,
-      alert,
-      message: 'Арбитражное оповещение создано успешно',
-    });
+    res.json({ ok: true, alert, message: 'Арбитражное оповещение создано успешно' });
   } catch (e) {
     console.error('create arbitrage alert error', e);
     res.status(500).json({ ok: false, error: e.message || String(e) });
   }
 });
 
-// Получить мои арбитражные оповещения
-router.get('/alerts/arbitrage/:userId', (req, res) => {
+router.get('/alerts/arbitrage', (req, res) => {
   try {
-    const { userId } = req.params;
+    const userId = getUserId(req);
     const alerts = getUserArbitrageAlerts(userId);
 
     res.json({ ok: true, alerts });
@@ -68,10 +53,10 @@ router.get('/alerts/arbitrage/:userId', (req, res) => {
   }
 });
 
-// Удалить арбитражное оповещение
-router.delete('/alerts/arbitrage/:userId/:alertId', (req, res) => {
+router.delete('/alerts/arbitrage/:alertId', (req, res) => {
   try {
-    const { userId, alertId } = req.params;
+    const userId = getUserId(req);
+    const { alertId } = req.params;
     const success = deleteArbitrageAlert(userId, alertId);
 
     if (success) {
@@ -84,10 +69,10 @@ router.delete('/alerts/arbitrage/:userId/:alertId', (req, res) => {
   }
 });
 
-// Включить/выключить оповещение
-router.post('/alerts/arbitrage/:userId/:alertId/toggle', (req, res) => {
+router.post('/alerts/arbitrage/:alertId/toggle', (req, res) => {
   try {
-    const { userId, alertId } = req.params;
+    const userId = getUserId(req);
+    const { alertId } = req.params;
     const alert = toggleArbitrageAlert(userId, alertId);
 
     if (alert) {
@@ -104,7 +89,6 @@ router.post('/alerts/arbitrage/:userId/:alertId/toggle', (req, res) => {
   }
 });
 
-// Получить текущие арбитражные возможности
 router.get('/arbitrage/opportunities', async (req, res) => {
   try {
     const exchanges = ['gate', 'binance', 'bybit'];
@@ -117,11 +101,6 @@ router.get('/arbitrage/opportunities', async (req, res) => {
   }
 });
 
-module.exports = router;
-
-// Добавляем после существующих эндпоинтов
-
-// Расчет прибыли для конкретной возможности с разным капиталом
 router.post('/arbitrage/calculate-profit', (req, res) => {
   try {
     const { opportunity, capital } = req.body;
@@ -154,3 +133,5 @@ router.post('/arbitrage/calculate-profit', (req, res) => {
     res.status(500).json({ ok: false, error: e.message || String(e) });
   }
 });
+
+module.exports = router;

@@ -185,7 +185,7 @@ function initArbitragePageFunctionality() {
         'Поиск арбитражных возможностей...'
       );
 
-      const response = await fetch('/api/arbitrage/opportunities');
+      const response = await window.apiFetch('/api/arbitrage/opportunities');
       const data = await response.json();
 
       if (data.ok && data.opportunities.length > 0) {
@@ -354,11 +354,13 @@ function initArbitragePageFunctionality() {
 
       let response;
       if (currentAlertType === 'arbitrage') {
-        response = await fetch(
-          `/api/alerts/arbitrage/${window.appState.user.id}`
+        response = await window.apiFetch(
+          '/api/alerts/arbitrage?userId=' + window.appState.user.id
         );
       } else {
-        response = await fetch(`/api/alerts/${window.appState.user.id}`);
+        response = await window.apiFetch(
+          '/api/alerts?userId=' + window.appState.user.id
+        );
       }
 
       const data = await response.json();
@@ -536,7 +538,7 @@ function initArbitragePageFunctionality() {
     // Функция расчета и отображения прибыли
     async function calculateAndDisplayProfit(opportunity, capital) {
       try {
-        const response = await fetch('/api/arbitrage/calculate-profit', {
+        const response = await window.apiFetch('/api/arbitrage/calculate-profit', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -615,10 +617,10 @@ function initArbitragePageFunctionality() {
     try {
       const endpoint =
         currentAlertType === 'arbitrage'
-          ? `/api/alerts/arbitrage/${window.appState.user.id}/${alertId}/toggle`
-          : `/api/alerts/${window.appState.user.id}/${alertId}/toggle`;
+          ? `/api/alerts/arbitrage/${alertId}/toggle`
+          : `/api/alerts/${alertId}/toggle`;
 
-      const response = await fetch(endpoint, { method: 'POST' });
+      const response = await window.apiFetch(endpoint, { method: 'POST' });
       const data = await response.json();
 
       if (data.ok) {
@@ -638,10 +640,10 @@ function initArbitragePageFunctionality() {
     try {
       const endpoint =
         currentAlertType === 'arbitrage'
-          ? `/api/alerts/arbitrage/${window.appState.user.id}/${alertId}`
-          : `/api/alerts/${window.appState.user.id}/${alertId}`;
+          ? `/api/alerts/arbitrage/${alertId}`
+          : `/api/alerts/${alertId}`;
 
-      const response = await fetch(endpoint, { method: 'DELETE' });
+      const response = await window.apiFetch(endpoint, { method: 'DELETE' });
       const data = await response.json();
 
       if (data.ok) {
@@ -664,10 +666,9 @@ function initArbitragePageFunctionality() {
         ...alertData,
       };
 
-      // Убираем поле type из payload
       delete payload.type;
 
-      const response = await fetch(endpoint, {
+      const response = await window.apiFetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),

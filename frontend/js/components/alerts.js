@@ -82,7 +82,7 @@ function initAlertsPageFunctionality() {
     try {
       window.showLoading(alertsList, 'Загрузка оповещений...');
 
-      const response = await fetch(`/api/alerts/${window.appState.user.id}`);
+      const response = await window.apiFetch('/api/alerts?userId=' + window.appState.user.id);
       const data = await response.json();
 
       if (data.ok) {
@@ -159,8 +159,8 @@ function initAlertsPageFunctionality() {
   // Включение/выключение оповещения
   const toggleAlert = async (alertId) => {
     try {
-      const response = await fetch(
-        `/api/alerts/${window.appState.user.id}/${alertId}/toggle`,
+      const response = await window.apiFetch(
+        `/api/alerts/${alertId}/toggle`,
         {
           method: 'POST',
         }
@@ -182,8 +182,8 @@ function initAlertsPageFunctionality() {
     if (!confirm('Удалить это оповещение?')) return;
 
     try {
-      const response = await fetch(
-        `/api/alerts/${window.appState.user.id}/${alertId}`,
+      const response = await window.apiFetch(
+        `/api/alerts/${alertId}`,
         {
           method: 'DELETE',
         }
@@ -203,15 +203,12 @@ function initAlertsPageFunctionality() {
   // Создание оповещения
   const createAlert = async (alertData) => {
     try {
-      const response = await fetch('/api/alerts', {
+      const response = await window.apiFetch('/api/alerts', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({
-          userId: window.appState.user.id,
-          ...alertData,
-        }),
+        body: JSON.stringify(alertData),
       });
 
       const data = await response.json();
