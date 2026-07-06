@@ -1,11 +1,11 @@
 const express = require('express');
 const { askAIForTop3 } = require('../services/aiService');
 const { generateRecommendationsForBot } = require('../utils/helpers');
+const { requireSubscription } = require('../middleware/subscription');
 
 const router = express.Router();
 
-// AI анализ
-router.post('/ai', async (req, res) => {
+router.post('/ai', requireSubscription('pro'), async (req, res) => {
   const listText = req.body.listText;
   if (!listText)
     return res.status(400).json({ ok: false, error: 'listText required' });
@@ -23,8 +23,7 @@ router.post('/ai', async (req, res) => {
   }
 });
 
-// Бот-рекомендации
-router.post('/recommend', (req, res) => {
+router.post('/recommend', requireSubscription('pro'), (req, res) => {
   try {
     const list = req.body.list || [];
     const capital = Number(req.body.capital) || 1000;
