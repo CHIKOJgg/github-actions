@@ -1,99 +1,80 @@
-// Хранилище общих оповещений (в памяти)
-const generalAlerts = new Map();
+const Alert = require('../models/Alert');
 
-class GeneralAlert {
-  constructor(userId, config) {
-    this.id =
-      'alert_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
-    this.userId = userId;
-    this.pair = config.pair;
-    this.exchange = config.exchange;
-    this.condition = config.condition; // 'above' или 'below'
-    this.threshold = config.threshold;
-    this.isActive = config.isActive !== false;
-    this.cooldown = config.cooldown || 300000;
-    this.createdAt = new Date();
-    this.lastTriggered = null;
-    this.triggerCount = 0;
-  }
-}
-
-function createGeneralAlert(userId, config) {
-  const alert = new GeneralAlert(userId, config);
-
-  if (!generalAlerts.has(userId)) {
-    generalAlerts.set(userId, []);
-  }
-  generalAlerts.get(userId).push(alert);
-
+async function createGeneralAlert(userId, config) {
+  const alert = new Alert({
+    id: 'alert_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9),
+    userId,
+    type: 'general',
+    pair: config.pair,
+    exchange: config.exchange,
+    condition: config.condition,
+    threshold: config.threshold,
+    isActive: config.isActive !== false,
+    cooldown: config.cooldown || 300000,
+  });
+  await alert.save();
   return alert;
 }
 
-function getUserGeneralAlerts(userId) {
-  return generalAlerts.get(userId) || [];
+async function getUserGeneralAlerts(userId) {
+  return Alert.find({ userId, type: 'general' }).sort({ createdAt: -1 });
 }
 
-function deleteGeneralAlert(userId, alertId) {
-  const userAlerts = generalAlerts.get(userId);
-  if (!userAlerts) return false;
+async function deleteGeneralAlert(userId, alertId) {
+  const result = await Alert.deleteOne({ id: alertId, userId, type: 'general' });
+  return result.deletedCount > 0;
+}
 
-  const initialLength = userAlerts.length;
-  generalAlerts.set(
+async function toggleGeneralAlert(userId, alertId) {
+  const alert = await Alert.findOne({ id: alertId, userId, type: 'general' });
+  if (!alert) return null;
+  alert.isActive = !alert.isActive;
+  await alert.save();
+  return alert;
+}
+
+async function createArbitrageAlert(userId, config) {
+  const alert = new Alert({
+    id: 'arb_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9),
     userId,
-    userAlerts.filter((alert) => alert.id !== alertId)
-  );
-
-  return generalAlerts.get(userId).length !== initialLength;
+    type: 'arbitrage',
+    pair: config.pair,
+    exchangeA: config.exchangeA,
+    exchangeB: config.exchangeB,
+    condition: config.condition || 'difference',
+    threshold: config.threshold || 0.002,
+    direction: config.direction || 'both',
+    isActive: config.isActive !== false,
+    cooldown: config.cooldown || 300000,
+  });
+  await alert.save();
+  return alert;
 }
 
-function toggleGeneralAlert(userId, alertId) {
-  const userAlerts = generalAlerts.get(userId);
-  if (!userAlerts) return null;
-
-  const alert = userAlerts.find((a) => a.id === alertId);
-  if (alert) {
-    alert.isActive = !alert.isActive;
-    return alert;
-  }
-
-  return null;
+async function getUserArbitrageAlerts(userId) {
+  return Alert.find({ userId, type: 'arbitrage' }).sort({ createdAt: -1 });
 }
-async function sendProfitAlert(userId, opportunity, positionSize) {
-  const profit = opportunity.profit;
-  const risk = opportunity.risk;
 
-  const message = `💰 АРБИТРАЖ ВЫСОКОЙ ДОХОДНОСТИ
+async function deleteArbitrageAlert(userId, alertId) {
+  const result = await Alert.deleteOne({ id: alertId, userId, type: 'arbitrage' });
+  return result.deletedCount > 0;
+}
 
-🎯 ${opportunity.pair}
-🏦 ${opportunity.exchangeA} → ${(opportunity.fundingA * 100).toFixed(4)}%
-🏦 ${opportunity.exchangeB} → ${(opportunity.fundingB * 100).toFixed(4)}%
-
-📊 Разница: ${(opportunity.difference * 100).toFixed(4)}%
-💵 Рек. размер позиции: $${Math.round(positionSize)}
-
-📈 Доходность:
-   Час: +$${profit.netHourly.toFixed(2)} (${(
-    (profit.netHourly / positionSize) *
-    100
-  ).toFixed(3)}%)
-   День: +$${profit.dailyProfit.toFixed(2)}
-   Год: ${profit.apy.toFixed(1)}% APY
-
-⚡ Объемы: ${formatNumber(opportunity.volumeA)} / ${formatNumber(
-    opportunity.volumeB
-  )}
-⚠️ Риск: ${risk.level} (${risk.score}/5)
-${risk.reasons.map((r) => `   • ${r}`).join('\n')}
-
-🎯 Стратегия: ${opportunity.opportunity}`;
-
-  await sendTelegramNotification(userId, message);
+async function toggleArbitrageAlert(userId, alertId) {
+  const alert = await Alert.findOne({ id: alertId, userId, type: 'arbitrage' });
+  if (!alert) return null;
+  alert.isActive = !alert.isActive;
+  await alert.save();
+  return alert;
 }
 
 module.exports = {
-  GeneralAlert,
   createGeneralAlert,
   getUserGeneralAlerts,
   deleteGeneralAlert,
   toggleGeneralAlert,
+  createArbitrageAlert,
+  getUserArbitrageAlerts,
+  deleteArbitrageAlert,
+  toggleArbitrageAlert,
 };

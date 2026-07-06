@@ -1,26 +1,3 @@
-// Хранилище арбитражных оповещений (в памяти)
-const arbitrageAlerts = new Map();
-const arbitrageHistory = [];
-
-class ArbitrageAlert {
-  constructor(userId, config) {
-    this.id =
-      'arb_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
-    this.userId = userId;
-    this.pair = config.pair;
-    this.exchangeA = config.exchangeA;
-    this.exchangeB = config.exchangeB;
-    this.condition = config.condition || 'difference';
-    this.threshold = config.threshold || 0.002;
-    this.direction = config.direction || 'both';
-    this.isActive = config.isActive !== false;
-    this.cooldown = config.cooldown || 300000; // 5 минут по умолчанию
-    this.createdAt = new Date();
-    this.lastTriggered = null;
-    this.triggerCount = 0;
-  }
-}
-
 function detectArbitrageOpportunities(scanResults) {
   const opportunities = [];
 
@@ -75,46 +52,6 @@ function detectArbitrageOpportunities(scanResults) {
   return opportunities;
 }
 
-function createArbitrageAlert(userId, config) {
-  const alert = new ArbitrageAlert(userId, config);
-
-  if (!arbitrageAlerts.has(userId)) {
-    arbitrageAlerts.set(userId, []);
-  }
-  arbitrageAlerts.get(userId).push(alert);
-
-  return alert;
-}
-
-function getUserArbitrageAlerts(userId) {
-  return arbitrageAlerts.get(userId) || [];
-}
-
-function deleteArbitrageAlert(userId, alertId) {
-  const userAlerts = arbitrageAlerts.get(userId);
-  if (!userAlerts) return false;
-
-  const initialLength = userAlerts.length;
-  arbitrageAlerts.set(
-    userId,
-    userAlerts.filter((alert) => alert.id !== alertId)
-  );
-
-  return arbitrageAlerts.get(userId).length !== initialLength;
-}
-
-function toggleArbitrageAlert(userId, alertId) {
-  const userAlerts = arbitrageAlerts.get(userId);
-  if (!userAlerts) return null;
-
-  const alert = userAlerts.find((a) => a.id === alertId);
-  if (alert) {
-    alert.isActive = !alert.isActive;
-    return alert;
-  }
-
-  return null;
-}
 function calculateRealProfit(opportunity, capital = 1000) {
   // Комиссии бирж (taker fees)
   const fees = {
@@ -382,11 +319,8 @@ function calculateOpportunityScore(opportunity) {
   return score;
 }
 module.exports = {
-  ArbitrageAlert,
   detectArbitrageOpportunities,
-  createArbitrageAlert,
-  getUserArbitrageAlerts,
-  deleteArbitrageAlert,
-  toggleArbitrageAlert,
-  arbitrageHistory,
+  calculateRealProfit,
+  assessRisk,
+  calculateOpportunityScore,
 };

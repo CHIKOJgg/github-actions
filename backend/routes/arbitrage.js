@@ -1,13 +1,15 @@
 const express = require('express');
 const {
-  createArbitrageAlert,
-  getUserArbitrageAlerts,
-  deleteArbitrageAlert,
-  toggleArbitrageAlert,
   detectArbitrageOpportunities,
   calculateRealProfit,
   assessRisk,
 } = require('../services/arbitrageService');
+const {
+  createArbitrageAlert,
+  getUserArbitrageAlerts,
+  deleteArbitrageAlert,
+  toggleArbitrageAlert,
+} = require('../services/alertService');
 const { runScanFor } = require('../services/scanService');
 const { getUserId } = require('../middleware/auth');
 
