@@ -87,6 +87,12 @@ app.use('/api', require('./routes/payments'));
 app.use('/api', require('./routes/profile'));
 app.use('/api', require('./routes/history'));
 
+// 404 handler
+app.use('/api', require('./middleware/errorHandler').notFoundHandler);
+
+// Global error handler (must be last)
+app.use(require('./middleware/errorHandler').errorHandler);
+
 // Serve frontend
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, '../frontend/index.html'));

@@ -8,19 +8,25 @@ const {
   getPaymentHistory,
   getUserBalance,
   updateUserBalance,
-  getInvoiceStatus,
 } = require('../services/paymentService');
 const { getUserId } = require('../middleware/auth');
+const { validate, required, isIn, isString } = require('../middleware/validate');
+
+const VALID_PLANS = ['basic', 'pro', 'promax'];
+const VALID_CURRENCIES = ['USDT'];
 
 const router = express.Router();
 
-router.post('/createOrder', async (req, res) => {
+router.post('/createOrder', validate({
+  planId: [required, isIn(VALID_PLANS)],
+  currency: [isIn(VALID_CURRENCIES)],
+}), async (req, res) => {
   try {
     const { planId, currency = 'USDT' } = req.body || {};
     const userId = getUserId(req);
 
-    if (!planId || !userId) {
-      return res.status(400).json({ ok: false, error: 'planId and userId are required' });
+    if (!userId) {
+      return res.status(401).json({ ok: false, error: 'Authentication required' });
     }
 
     const result = await createOrder(planId, currency, userId);
