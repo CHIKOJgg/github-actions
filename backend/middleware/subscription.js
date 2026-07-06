@@ -75,4 +75,4 @@ async function checkScanLimit(req, res, next) {
   }
 }
 
-module.exports = { requireSubscription, checkScanLimit };
+module.exports = { requireSubscription, checkScanLimit, SUBSCRIPTION_HIERARCHY };

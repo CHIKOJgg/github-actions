@@ -68,6 +68,7 @@ app.use('/api', require('./routes/ai'));
 app.use('/api', require('./routes/alerts'));
 app.use('/api', require('./routes/arbitrage'));
 app.use('/api', require('./routes/payments'));
+app.use('/api', require('./routes/profile'));
 app.use('/api', require('./routes/history'));
 
 // Serve frontend
