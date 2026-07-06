@@ -18,15 +18,41 @@ console.log(
 const express = require('express');
 const cors = require('cors');
 const bodyParser = require('body-parser');
+const helmet = require('helmet');
 
 const { PORT } = require('./config/constants');
 const { authMiddleware } = require('./middleware/auth');
 
 const app = express();
 
-// Middleware
-app.use(cors());
+// Security headers
+app.use(helmet());
+
+// CORS
+const CORS_ORIGINS = (process.env.CORS_ORIGINS || 'https://fundingfinder.app,https://t.me')
+  .split(',')
+  .map(s => s.trim());
+app.use(cors({
+  origin: process.env.NODE_ENV === 'production' ? CORS_ORIGINS : '*',
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'x-telegram-init-data', 'crypto-pay-api-signature'],
+  credentials: true,
+}));
+
+// Trust proxy for rate limiting behind nginx
+app.set('trust proxy', 1);
+
 app.use(bodyParser.json({ limit: '1mb' }));
+
+// Request logging
+app.use((req, res, next) => {
+  const start = Date.now();
+  res.on('finish', () => {
+    const duration = Date.now() - start;
+    console.log(`${req.method} ${req.originalUrl} ${res.statusCode} ${duration}ms`);
+  });
+  next();
+});
 
 // Webhooks и health check — без аутентификации
 app.use('/api/webhook', require('./routes/webhooks'));
